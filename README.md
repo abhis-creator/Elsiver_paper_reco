@@ -1,6 +1,10 @@
-# Revenue-Aware Recommendation System
+# ACP-R: Adaptive Contextual Profit-Aware Optimization for Business-Aligned Recommender Systems
 
-PyTorch implementation for studying loss-level revenue awareness vs post-hoc reranking in recommendation systems. Supports UCI Online Retail, Amazon Beauty, and RetailRocket datasets.
+PyTorch code for **ACP-R**, an adaptive revenue-aware training framework that learns instance-dependent profit weights \(\alpha_{ui}=\phi(\cdot)\) from user, item, temporal, and business-context features. The repo also includes fixed-\(\alpha\) revenue-aware losses (RevBCE / RevBPR) and post-hoc revenue-weighted reranking (RWR), so loss-level business alignment can be compared against ranking-time heuristics.
+
+**Models:** MF, NCF, Hybrid, BPR  
+**Datasets:** UCI Online Retail, Amazon Beauty, RetailRocket  
+**Metrics:** NDCG@K and Revenue@K
 
 ## Setup
 
