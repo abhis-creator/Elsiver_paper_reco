@@ -1,10 +1,18 @@
 # ACP-R: Adaptive Contextual Profit-Aware Optimization for Business-Aligned Recommender Systems
 
-PyTorch code for **ACP-R**, an adaptive revenue-aware training framework that learns instance-dependent profit weights \(\alpha_{ui}=\phi(\cdot)\) from user, item, temporal, and business-context features. The repo also includes fixed-\(\alpha\) revenue-aware losses (RevBCE / RevBPR) and post-hoc revenue-weighted reranking (RWR), so loss-level business alignment can be compared against ranking-time heuristics.
+PyTorch implementation of **architecture-agnostic revenue-aware losses** and **ACP-R** for business-aligned recommendation. We inject revenue into implicit-feedback training (pointwise and pairwise) without redesigning the backbone, then optionally learn instance-dependent profit weights during optimization. The repo also supports post-hoc revenue-weighted reranking (RWR) for a unified comparison of in-processing vs ranking-time business alignment.
 
 **Models:** MF, NCF, Hybrid, BPR  
 **Datasets:** UCI Online Retail, Amazon Beauty, RetailRocket  
 **Metrics:** NDCG@K and Revenue@K
+
+## Contributions
+
+- **RevBCE / RevBPR (RevLoss)** — architecture-agnostic losses that inject revenue into pointwise and pairwise implicit-feedback training without model redesign (`losses.py`).
+- **ACP-R** — adaptive contextual mechanism where \(\alpha_{ui}=\phi(u,i,t,c)\) dynamically balances relevance and revenue during learning (`acpr/`).
+- **Unified evaluation** of in-processing losses, post-hoc reranking (RWR), and adaptive weighting on three retail datasets and four recommender families.
+- **Pareto-leaning Revenue@K gains** with competitive NDCG@K, plus ablations showing when ACP-R outperforms fixed revenue weighting.
+- **Practitioner guidance** on choosing among Base, RevLoss, RWR, and ACP-R under accuracy–value and latency constraints.
 
 ## Setup
 
@@ -93,11 +101,11 @@ Use `run_on_colab.ipynb` or run `main_colab.py` after mounting Drive and placing
 
 ## Algorithms
 
-- **Base** – standard loss (BCE/BPR)
-- **RevLoss / RevBPR** – fixed-α revenue-aware loss
-- **PostRev** – post-hoc RWR reranking (β > 0)
-- **RevLoss+PostRev** – combined
-- **ACP-R** (`acpr/`) – instance-dependent α_ui from user/item/temporal/context features
+- **Base** – standard loss (BCE / BPR)
+- **RevLoss** – fixed-\(\alpha\) revenue-aware training: **RevBCE** (pointwise) and **RevBPR** (pairwise)
+- **PostRev (RWR)** – post-hoc revenue-weighted reranking (\(\beta > 0\))
+- **RevLoss+PostRev** – fixed-\(\alpha\) loss combined with RWR
+- **ACP-R** – instance-dependent \(\alpha_{ui}=\phi(u,i,t,c)\) from user, item, temporal, and context features
 
 ## License
 
