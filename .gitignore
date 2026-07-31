@@ -1,6 +1,16 @@
 # Data (download via download_data.py)
 data/
 
+# Training logs and experiment outputs (code-only repo)
+logs/
+*.log
+results/
+*.csv
+results*.tex
+
+# Paper figures regenerated via plot_results.py
+figures/
+
 # Model checkpoints
 *.pth
 checkpoints/
